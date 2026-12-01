@@ -1,0 +1,72 @@
+{
+  "purpose": "distribution/unit/sign/scale review only (no decision metrics, no tuning)",
+  "truth_convention": "ddG flipped per D-012: negative = stabilizing",
+  "truth_ddg_stats": {
+    "n": 669,
+    "mean": 0.9617,
+    "median": 0.8,
+    "min": -5.73,
+    "max": 8.93
+  },
+  "n_stabilizing_at_-0.5": 88,
+  "integrity": {
+    "n_truth": 669,
+    "n_tm": 669,
+    "n_esm": 669,
+    "keys_match": true,
+    "esm_models_per_mutation_min": 3,
+    "tm_missing": [],
+    "esm_missing": []
+  },
+  "thermompnn": {
+    "pred_mean_stats": {
+      "n": 669,
+      "mean": 0.625,
+      "median": 0.4827,
+      "min": -1.1606,
+      "max": 2.8547
+    },
+    "pred_std_stats (MC-dropout proxy)": {
+      "n": 669,
+      "mean": 0.2036,
+      "median": 0.1837,
+      "min": 0.038,
+      "max": 0.6435
+    },
+    "n_zero_std": 0,
+    "spearman_pred_vs_ddg_all669": 0.4785,
+    "expected": "positive ~0.6-0.7 (ThermoMPNN paper, S669)"
+  },
+  "esm_ensemble": {
+    "esm2_t12_35M_UR50D": {
+      "llr_stats": {
+        "n": 669,
+        "mean": -4.6726,
+        "median": -4.3767,
+        "min": -11.8422,
+        "max": 5.687
+      },
+      "spearman_llr_vs_ddg_negstab": -0.2408
+    },
+    "esm2_t30_150M_UR50D": {
+      "llr_stats": {
+        "n": 669,
+        "mean": -5.571,
+        "median": -5.0196,
+        "min": -13.6675,
+        "max": 2.1913
+      },
+      "spearman_llr_vs_ddg_negstab": -0.2876
+    },
+    "esm2_t6_8M_UR50D": {
+      "llr_stats": {
+        "n": 669,
+        "mean": -3.8204,
+        "median": -3.7072,
+        "max": 5.4022,
+        "min": -9.42
+      },
+      "spearman_llr_vs_ddg_negstab": -0.1167
+    }
+  }
+}
