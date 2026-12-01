@@ -1,3 +1,12 @@
-# ThermoRank — وابستگی‌های پایتون
-# نسخه‌های دقیق پس از smoke test مرحله ۱ پین می‌شوند (قانون: ثبت فقط پس از تأیید اجرا).
-# برنامه فعلی: torch, pandas, numpy, scipy, biopython, fair-esm, matplotlib
+# ThermoRank — وابستگی‌های پایتون (pin شده پس از smoke test مرحله ۱ — D-016)
+# نصب torch:  pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+torch==2.15.0
+fair-esm==2.0.0
+biopython==1.86
+numpy==2.1.3
+pandas==2.2.3
+scipy==1.14.1
+matplotlib==3.9.2
+omegaconf==2.4.0
+tqdm==4.67.1
+pytest==9.0.2

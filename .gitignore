@@ -5,6 +5,9 @@ data/structures/
 results/cache/
 results/raw/
 
+# کد vendored رسمی ThermoMPNN (با scripts/download_data.py دانلود می‌شود؛ مجوز MIT خود مخزن)
+vendor/
+
 # پایتون
 __pycache__/
 *.py[cod]

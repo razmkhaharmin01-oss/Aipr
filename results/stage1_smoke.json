@@ -1,0 +1,36 @@
+{
+  "checkpoint_facts": {
+    "checkpoint_keys": [
+      "callbacks",
+      "epoch",
+      "global_step",
+      "loops",
+      "lr_schedulers",
+      "optimizer_states"
+    ],
+    "n_state_keys": 130,
+    "pytorch_lightning_version": "2.0.2",
+    "hyper_parameters": {}
+  },
+  "reproduce_2ocj": {
+    "n_reference": 3880,
+    "n_ours": 3880,
+    "n_common": 3880,
+    "max_abs_diff": 0.0005941390991210938,
+    "mean_abs_diff": 0.00010143926309556076,
+    "reproduced_within_1e-3": true
+  },
+  "sign_check": {
+    "n_proteins": 8,
+    "n_mutations_scored": 74,
+    "mapping": {
+      "official_index": 70,
+      "official_gap_hack": 4,
+      "direct_walk": 0,
+      "unmapped": 0
+    },
+    "spearman_pred_vs_ddg_csv": -0.704571205865679,
+    "spearman_pred_vs_neg_ddg_csv": 0.704571205865679,
+    "conclusion": "CSV stores ddG with POSITIVE=stabilizing (flip_sign=True for our negative=stabilizing convention; matches official ddgBenchDataset row.DDG * -1)"
+  }
+}
