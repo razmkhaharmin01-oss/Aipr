@@ -1,0 +1,17 @@
+# ThermoRank — .gitignore
+# داده‌ها و خروجی‌های حجیم طبق Agent.md §8 خارج از git می‌مانند
+data/raw/
+data/structures/
+results/cache/
+results/raw/
+
+# پایتون
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# ابزارها
+wandb/
+.DS_Store
+*.log

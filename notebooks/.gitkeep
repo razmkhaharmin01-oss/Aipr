@@ -1,0 +1,6 @@
+# نوت‌بوک‌های شماره‌دار پروژه (از مرحله ۲ پر می‌شوند):
+# 01_data_exploration.ipynb — دریافت/پاک‌سازی داده و ممیزی
+# 02_model_predictions.ipynb — اجرای مدل‌ها
+# 03_uncertainty_analysis.ipynb — عدم‌قطعیت و کالیبراسیون
+# 04_ranking_benchmark.ipynb — استراتژی‌های A/B/C
+# 05_final_analysis.ipynb — تحلیل نهایی و نمودارها

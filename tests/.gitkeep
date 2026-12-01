@@ -1,0 +1,4 @@
+# تست‌های واحد (از مرحله ۲):
+# test_data_loader.py — اعتبار واحد/علامت/dedup
+# test_ranking.py — صحت استراتژی‌های A/B/C
+# test_evaluation.py — صحت metrics و bootstrap

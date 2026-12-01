@@ -1,0 +1,6 @@
+# ماژول‌های اصلی (از مرحله ۲):
+# data_loader.py — بارگذاری/pاک‌سازی/dedup داده و splits پروتئین‌محور
+# model_runner.py — اجرای ThermoMPNN/ESM/SPURS و کش خروجی
+# ranking.py — استراتژی‌های A/B/C
+# uncertainty.py — ensemble/disagreement/conformal
+# evaluation.py — metrics + bootstrap پروتئین‌محور

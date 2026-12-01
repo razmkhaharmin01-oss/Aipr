@@ -1,0 +1,4 @@
+# داده‌های دانلودشده (خارج از git در صورت حجیم بودن):
+# data/raw/ — فایل‌های اصلی MegaScale/FireProtDB/S669
+# data/processed/ — داده پاک‌شده و splits
+# data/structures/ — PDB/AlphaFold کش‌شده

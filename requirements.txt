@@ -1,0 +1,3 @@
+# ThermoRank — وابستگی‌های پایتون
+# نسخه‌های دقیق پس از smoke test مرحله ۱ پین می‌شوند (قانون: ثبت فقط پس از تأیید اجرا).
+# برنامه فعلی: torch, pandas, numpy, scipy, biopython, fair-esm, matplotlib
