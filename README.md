@@ -15,53 +15,58 @@
 | مرحله | شرح | وضعیت |
 | --- | --- | --- |
 | 0 | بررسی علمی و امکان‌سنجی | ✅ کامل — [گزارش امکان‌سنجی](reports/FEASIBILITY_REPORT.md) |
-| 1 | نصب محیط و smoke test مدل‌ها | ⬜ |
-| 2 | دریافت ساختار و تولید جهش‌های تک‌نقطه‌ای | ⬜ |
-| 3 | اجرای مدل‌ها و استخراج نتایج | ⬜ |
+| 1 | نصب محیط و smoke test مدل‌ها | ✅ کامل — بازتولید خروجی رسمی 2OCJ (۳۸۸۰/۳۸۸۰، max\|Δ\|<1e-3) + تأیید قرارداد علامت (D-012) |
+| 2 | دریافت داده و ممیزی هم‌ارزی | ✅ کامل — ۶۶۹ جهش / ۹۴ پروتئین / ۹۴ ساختار؛ ممیزی رسمی: ۶/۹۴ پروتئین ≥30% identity با آموزش MegaScale → تحلیل اصلی روی ۸۸ پروتئین (D-013) |
+| 3 | اجرای مدل‌ها و استخراج نتایج | ⬜ در حال اجرا (ThermoMPNN + MC-dropout؛ ESM-2 ensemble) |
 | 4 | رتبه‌بندی و تحلیل عدم‌قطعیت | ⬜ |
 | 5 | اتصال داده تجربی و اجرای benchmark | ⬜ |
 | 6 | تحلیل آماری، نمودارها و گزارش نهایی | ⬜ |
 
 ## ساختار مخزن
 
-این مخزن ریشه پروژه ThermoRank است (پوشه `reports/` و اسکلت زیر در همین مرحله ایجاد شد):
-
 ```
 Aipr/  (ThermoRank Research)
 ├── Agent.md                  # دستورالعمل دائمی ایجنت
 ├── README.md
 ├── FINAL_REPORT.md           # گزارش جامع (در طول پروژه به‌روز می‌شود)
-├── requirements.txt          # (از مرحله 1)
-├── notebooks/                # 01_data_exploration … 05_final_analysis (از مرحله 2)
-├── src/                      # data_loader, model_runner, ranking, uncertainty, evaluation
-├── data/                     # داده‌های دانلودشده (در صورت حجیم بودن، خارج از git)
-├── results/                  # خروجی خام مدل‌ها و benchmark
+├── requirements.txt          # pin شده پس از smoke test مرحله ۱
+├── scripts/                  # download_data, stage1_smoke, homology_audit, run_inference, run_analysis
+├── notebooks/                # نوت‌بوک Colab برای بازتولید GPU
+├── src/thermorank/           # بسته پایتون: data, models, ranking, stats, uq
+├── data/                     # دانلودشده با scripts/download_data.py (خارج از git)
+├── vendor/ThermoMPNN/        # کد رسمی vendored (خارج از git؛ دانلود خودکار)
+├── results/                  # خروجی‌های smoke test، ممیزی، پیش‌بینی‌ها، سنجه‌ها
 ├── figures/                  # نمودارهای نهایی
-├── reports/
-│   ├── FEASIBILITY_REPORT.md # ✅ مرحله 0
-│   ├── PROGRESS.md           # گزارش پیشرفت
-│   ├── DECISIONS.md          # ثبت تصمیم‌های علمی/فنی
-│   └── REFERENCES.md        # منابع با DOI/URL و وضعیت تأیید
-└── tests/                    # تست‌های واحد (از مرحله 2)
+├── reports/                  # FEASIBILITY_REPORT، PROGRESS، DECISIONS، REFERENCES، FINAL_REPORT
+└── tests/                    # تست‌های pytest
 ```
+
+## اجرا
+
+```bash
+pip install -r requirements.txt          # torch CPU: پنجره پایین فایل
+python scripts/download_data.py          # کد رسمی + وزن‌ها + S669 + ساختارها
+python scripts/stage1_smoke.py           # اعتبارسنجی وزن + قرارداد علامت (D-012)
+python scripts/homology_audit.py          # ممیزی هم‌ارزی (D-013)
+python scripts/run_inference.py           # ThermoMPNN + ESM ensemble
+python scripts/run_analysis.py            # استراتژی‌های A/B/C + سنجه‌ها + bootstrap
+pytest tests/ -q                          # تست‌ها
+```
+
+محیط اجرای این نسخه: سندباکس CPU محلی (D-016). برای بازتولید GPU (ESM-1v 5-seed + بازاجرایی مستقل mmseqs2): نوت‌بوک `notebooks/`.
 
 ## اجزای علمی کلیدی (خلاصه)
 
 | جزء | انتخاب | منبع |
 | --- | --- | --- |
-| مدل ساختاری اصلی | ThermoMPNN (GNN، transfer learning از ProteinMPNN) | Kuhlman-Lab/ThermoMPNN |
-| مدل دوم (مشروط به محیط) | SPURS (LM + inverse folding) | luo-group/SPURS |
-| عدم‌قطعیت ذاتی (مشروط) | BayeStab (BNN+GNN) | HongzhouTang/BayeStab |
-| پایه توالی | ESM zero-shot LLR (فقط رتبه‌بندی؛ LLR ≢ ΔΔG) | facebookresearch/esm |
-| داده اصلی | MegaScale (1,841,285 اندازه‌گیری ΔΔG) | RosettaCommons/MegaScale (HuggingFace) |
-| مجموعه کور بیرونی | S669 (669 جهش) | Pancotti et al. 2022 / Zenodo |
-| داده curated | FireProtDB 2.0، ProThermDB، ThermoMutDB | لینک‌ها در REFERENCES.md |
-
-## اجرا
-
-MVP برای **Google Colab** طراحی می‌شود (فقط inference؛ آموزش مدل لازم نیست). دستور اجرا پس از مرحله 1 در همین بخش ثبت می‌شود.
+| مدل ساختاری اصلی | ThermoMPNN (GNN، transfer learning از ProteinMPNN) | Kuhlman-Lab/ThermoMPNN (PNAS 2024) |
+| پایه توالی | ESM-2 ensemble {8M, 35M, 150M} zero-shot LLR (فقط رتبه‌بندی؛ LLR ≢ ΔΔG؛ D-014) | facebookresearch/esm |
+| عدم‌قطعیت (proxy) | MC-dropout (۲۰ پاس) + اختلاف بین مدل‌ها؛ conformal کالیبره روی پروتئین‌های cal (D-005/D-017) | — |
+| مجموعه کور بیرونی | S669 (۶۶۹ جهش / ۹۴ پروتئین؛ Pancotti 2022) | کپی رسمی مخزن ThermoMPNN (provenance یکسان) |
+| ممیزی هم‌پوشانی | ۶/۹۴ پروتئین ≥30% identity با آموزش MegaScale → حذف از تحلیل اصلی | s669_vs_megascale_homologues.m8 (رسمی) |
+| مدل‌های خارج از MVP | SPURS، BayeStab (ریسک‌های T1/T6 — طبق FEASIBILITY §9) | — |
 
 ## نکات
 
-- گزارش‌ها به فارسی با اصطلاحات فنی انگلیسی نوشته می‌شوند و در صورت نیاز می‌توانند به انگلیسی کامل تبدیل شوند.
-- مجوز کد تولیدی این پروژه پس از مرحله 1 اعلام می‌شود (پیشنهاد: MIT). داده‌های بیرونی تابع مجوز منابع خودشان هستند.
+- گزارش‌ها به فارسی با اصطلاحات فنی انگلیسی نوشته می‌شوند.
+- کد تولیدی این پروژه: مجوز MIT (اعلام پس از مرحله ۱). داده‌ها و کد vendored تابع مجوز منابع خودشان (ThermoMPNN: MIT؛ S669: Pancotti et al. 2022؛ ساختارها: RCSB).
