@@ -6,8 +6,8 @@ HARD RULES:
   exactly as a scientist would on that pool, then metrics are recomputed —
   a fixed global ranking is never treated as immutable truth.
 - Statistic functions may return a dict of named metrics; intervals are
-  computed per name. NaN values (e.g. empty selective sets) are dropped
-  per name and reported as n_valid.
+  computed per name. NaN/None values (e.g. empty selective sets) are dropped
+  per name and reported as n_valid/n_fail.
 """
 from __future__ import annotations
 
@@ -72,6 +72,11 @@ def bca_interval(point, replicates, jackknife_stats, level: float = BOOTSTRAP_LE
     p_lo, p_hi = min(max(p_lo, 0.0), 1.0), min(max(p_hi, 0.0), 1.0)
     lo = float(np.quantile(rep, p_lo))
     hi = float(np.quantile(rep, p_hi))
+    # Discrete statistics (e.g. Precision@K) can push the BCa-adjusted
+    # percentiles into degenerate regions where the interval excludes its own
+    # point estimate. Widening to bracket the point is the conservative fix —
+    # it can only make the interval longer, never shorter.
+    lo, hi = min(lo, point), max(hi, point)
     return lo, hi
 
 
@@ -87,7 +92,8 @@ def protein_bootstrap(records, statistic, n_boot: int = N_BOOTSTRAP,
     if len(proteins) < 3:
         raise ValueError(f"protein bootstrap needs >= 3 proteins, got {len(proteins)}")
     point = statistic(records)
-    keys = sorted(k for k in point if math.isfinite(float(point[k])))
+    keys = sorted(k for k in point
+                  if point[k] is not None and math.isfinite(float(point[k])))
     rng = np.random.default_rng(seed)
     reps: dict[str, list[float]] = defaultdict(list)
     n_fail: dict[str, int] = defaultdict(int)
@@ -96,7 +102,8 @@ def protein_bootstrap(records, statistic, n_boot: int = N_BOOTSTRAP,
         pool = [r for i in idx for r in groups[proteins[i]]]
         vals = statistic(pool)
         for k in keys:
-            v = float(vals.get(k, float("nan")))
+            v = vals.get(k, float("nan"))
+            v = float(v) if v is not None else float("nan")
             if math.isfinite(v):
                 reps[k].append(v)
             else:
@@ -106,7 +113,8 @@ def protein_bootstrap(records, statistic, n_boot: int = N_BOOTSTRAP,
         rest = [r for q in proteins if q != p for r in groups[q]]
         vals = statistic(rest)
         for k in keys:
-            v = float(vals.get(k, float("nan")))
+            v = vals.get(k, float("nan"))
+            v = float(v) if v is not None else float("nan")
             if math.isfinite(v):
                 jack[k].append(v)
     out = {"point": {k: float(point[k]) for k in keys}, "level": level,
@@ -141,14 +149,19 @@ def paired_bootstrap_delta(records, statistic, pairs, n_boot: int = N_BOOTSTRAP,
         pool = [r for i in idx for r in groups[proteins[i]]]
         vals = statistic(pool)
         for x, y in pairs:
-            vx, vy = float(vals.get(x, float("nan"))), float(vals.get(y, float("nan")))
+            vx, vy = vals.get(x, float("nan")), vals.get(y, float("nan"))
+            vx = float(vx) if vx is not None else float("nan")
+            vy = float(vy) if vy is not None else float("nan")
             if math.isfinite(vx) and math.isfinite(vy):
                 deltas[(x, y)].append(vx - vy)
     out: dict[tuple[str, str], dict] = {}
     for pair in pairs:
         x, y = pair
         arr = np.asarray(deltas[pair], dtype=float)
-        px, py = float(point_all.get(x, float("nan"))), float(point_all.get(y, float("nan")))
+        px = point_all.get(x)
+        py = point_all.get(y)
+        px = float(px) if px is not None else float("nan")
+        py = float(py) if py is not None else float("nan")
         entry = {"delta_x": x, "delta_y": y, "n_valid": int(arr.size)}
         if not math.isfinite(px) or not math.isfinite(py):
             entry.update({"point": float("nan"), "lo": float("nan"), "hi": float("nan"),
