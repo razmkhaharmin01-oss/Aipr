@@ -1,0 +1,171 @@
+{
+  "source": "official ThermoMPNN repo, dataset_splits/s669_vs_megascale_homologues.m8",
+  "threshold": {
+    "min_seq_id": 0.3,
+    "audit": "S669 vs MegaScale TRAINING set"
+  },
+  "n_s669_proteins": 94,
+  "n_contaminated": 6,
+  "contaminated": {
+    "2RPNA": [
+      {
+        "megascale_training_subject": "1Y0M.pdb",
+        "seq_identity": 0.469,
+        "aln_length": 48,
+        "evalue": 3.373e-09
+      },
+      {
+        "megascale_training_subject": "1GL5.pdb",
+        "seq_identity": 0.392,
+        "aln_length": 51,
+        "evalue": 3e-07
+      }
+    ],
+    "1O6XA": [
+      {
+        "megascale_training_subject": "1O6X.pdb",
+        "seq_identity": 1.0,
+        "aln_length": 72,
+        "evalue": 2.54e-44
+      }
+    ],
+    "2HBBA": [
+      {
+        "megascale_training_subject": "2HBB.pdb",
+        "seq_identity": 1.0,
+        "aln_length": 48,
+        "evalue": 1.341e-28
+      }
+    ],
+    "2WQGA": [
+      {
+        "megascale_training_subject": "4UZW.pdb",
+        "seq_identity": 0.977,
+        "aln_length": 44,
+        "evalue": 9.016e-24
+      },
+      {
+        "megascale_training_subject": "2WQG.pdb",
+        "seq_identity": 1.0,
+        "aln_length": 41,
+        "evalue": 1.239e-23
+      }
+    ],
+    "1DIVA": [
+      {
+        "megascale_training_subject": "2HBB.pdb",
+        "seq_identity": 1.0,
+        "aln_length": 48,
+        "evalue": 2.132e-26
+      }
+    ],
+    "5VP3A": [
+      {
+        "megascale_training_subject": "2AMI.pdb",
+        "seq_identity": 0.321,
+        "aln_length": 56,
+        "evalue": 6.5e-06
+      }
+    ]
+  },
+  "excluded_from_primary": [
+    "1DIVA",
+    "1O6XA",
+    "2HBBA",
+    "2RPNA",
+    "2WQGA",
+    "5VP3A"
+  ],
+  "n_clean": 88,
+  "clean_proteins": [
+    "1A0FA",
+    "1A7VA",
+    "1BA3A",
+    "1BFMA",
+    "1BNLA",
+    "1D5GA",
+    "1DXXA",
+    "1EKGA",
+    "1F8IA",
+    "1FH5H",
+    "1FRDA",
+    "1FT8A",
+    "1FXAA",
+    "1G3PA",
+    "1GLUA",
+    "1GUAB",
+    "1GWYA",
+    "1H0XA",
+    "1HCQA",
+    "1IOJA",
+    "1IR3A",
+    "1ITMA",
+    "1IV7B",
+    "1IV9A",
+    "1J8IA",
+    "1JL9A",
+    "1JLVA",
+    "1L6HA",
+    "1LVMA",
+    "1N18A",
+    "1N88A",
+    "1NM1A",
+    "1O1UA",
+    "1OSIA",
+    "1PFLA",
+    "1PREA",
+    "1PRGA",
+    "1R2YA",
+    "1R6RA",
+    "1SPDA",
+    "1X0JA",
+    "1XWSA",
+    "1XXNA",
+    "1XZOA",
+    "2ARFA",
+    "2BJDA",
+    "2C9QA",
+    "2CLRB",
+    "2DVVA",
+    "2H3FA",
+    "2JIEA",
+    "2JUCA",
+    "2KJ3A",
+    "2KS4A",
+    "2LTBA",
+    "2M5SA",
+    "2MPCA",
+    "2N7ZA",
+    "2NTEA",
+    "2OUOA",
+    "2PR5A",
+    "2PTLA",
+    "2VY0A",
+    "2ZTAA",
+    "3BCIA",
+    "3BN0A",
+    "3C2IA",
+    "3D2AA",
+    "3D3BA",
+    "3DV0I",
+    "3ECUA",
+    "3FISA",
+    "3G1GA",
+    "3K82A",
+    "3L15B",
+    "3MONB",
+    "3O39A",
+    "3S4MA",
+    "3S92A",
+    "4BJXA",
+    "4BUQA",
+    "4HE7A",
+    "4N6V0",
+    "4WAAA",
+    "4YEEA",
+    "4YEFA",
+    "5JXBA",
+    "5OAQA"
+  ],
+  "note": "6/94 S669 proteins have >=30%-identity homologues in the MegaScale training set (4 of them >=97% identity — near-duplicates). Primary analysis runs on the 88 homologue-free proteins (D-013); a sensitivity analysis on all 94 is also reported. An independent mmseqs2 re-run is provided in the Colab notebook (not installable in the CPU sandbox used for this run)."
+}
