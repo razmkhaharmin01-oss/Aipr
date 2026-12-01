@@ -1,10 +1,11 @@
-"""Decision-centric evaluation metrics (pre-registered, D-007)."""
+"""Pre-registered decision-centric metrics (D-007)."""
 from __future__ import annotations
 
 import math
 from collections import defaultdict
 
 import numpy as np
+from scipy import stats as sps
 
 
 def labels_from_ddg(ddgs, theta: float) -> np.ndarray:
@@ -112,3 +113,30 @@ def benjamini_hochberg(pvals) -> np.ndarray:
     out = np.empty(n)
     out[order] = np.minimum(ranked, 1.0)
     return out
+
+
+def auroc(labels, scores) -> float:
+    """AUROC via the Mann-Whitney U statistic; higher score = more 'positive'."""
+    y = np.asarray(labels, dtype=float)
+    s = np.asarray(scores, dtype=float)
+    pos, neg = s[y == 1], s[y == 0]
+    if pos.size == 0 or neg.size == 0:
+        return float("nan")
+    ranks = sps.rankdata(np.concatenate([pos, neg]))
+    r_pos = ranks[: pos.size].sum()
+    return float((r_pos - pos.size * (pos.size + 1) / 2.0) / (pos.size * neg.size))
+
+
+def auprc(labels, scores) -> float:
+    """Step-wise average precision (AUPRC); higher score = more 'positive'."""
+    y = np.asarray(labels, dtype=float)
+    s = np.asarray(scores, dtype=float)
+    n_pos = float(y.sum())
+    if n_pos == 0 or y.size == 0:
+        return float("nan")
+    order = np.argsort(-s, kind="stable")
+    y = y[order]
+    cum_tp = np.cumsum(y)
+    prec = cum_tp / np.arange(1, y.size + 1)
+    rec = cum_tp / n_pos
+    return float(np.sum(np.diff(np.concatenate([[0.0], rec])) * prec))
