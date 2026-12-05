@@ -6,8 +6,8 @@
 
 | مورد | مقدار |
 | --- | --- |
-| آخرین مرحله تکمیل‌شده | ۲ — داده و ممیزی هم‌ارزی ✅ (2026-12-01) |
-| مرحله فعال | ۳ — اجرای مدل‌ها (ThermoMPNN + ESM ensemble) |
+| آخرین مرحله تکمیل‌شده | ۵ — گزارش نهایی و تست پایانی ✅ (2026-12-05) |
+| مرحله فعال | — (پروژه تکمیل شد؛ مسیرهای توسعه در FINAL_REPORT §Future Work) |
 | شاخه | main |
 | حکم مرحله صفر | **GO مشروط به ۸ اصلاح** — FEASIBILITY_REPORT §13 |
 | محیط اجرا (D-016) | سندباکس CPU محلی (۲ هسته، ۳GB RAM) + مسیر Colab برای بازتولید GPU |
@@ -31,18 +31,26 @@
 
 ### اقدامات انجام‌شده
 1. **بررسی مخزن** (GitHub API): کاملاً خالی (0 کامیت / 0 شاخه / 0 فایل) → راه‌اندازی با مستندات پایه؛ هیچ فایل قبلی بازنویسی نشد.
-2. **مرور ادبیات** (~۲۰ پرس‌وجو + بازکردن مستقیم صفحات/مخزن‌ها): مدل‌ها (ThermoMPNN، SPURS، BayeStab، ESM، UniStab، DDGemb، RaSP، PMSPcnn، SA-MPNN)، داده (MegaScale، FireProtDB، ProThermDB، ThermoMutDB، S669، protddg-bench، ProteinGym)، روش (Greenman UQ، Ding 2026، TALK، conformal).
-3. **تأیید فنی ThermoMPNN** (مستقیم از مخزن رسمی Kuhlman-Lab): وزن عمومی، اسکریپت‌های رسمی، dataset_splits/.
+2. **مرور ادبیات** (~۲۰ پرس‌وجو + بازکردن مستقیم صفحات/مخزن‌ها):
+   - مدل‌ها: ThermoMPNN (PNAS 2024)، ThermoMPNN-D (2024)، SPURS (Nat Commun 2025)، BayeStab (Protein Sci 2022)، ESM zero-shot، UniStab، DDGemb، RaSP، PMSPcnn، SA-MPNN
+   - داده: MegaScale (1,841,285 اندازه‌گیری)، FireProtDB 2.0، ProThermDB، ThermoMutDB 2.0، S669 (Pancotti 2022)، protddg-bench، ProteinGym
+   - روش/ارزیابی: Greenman UQ benchmark (FLIP)، Ding 2026 decision benchmarking (ProteinGym)، TALK (arXiv 2611.11141)، conformal prediction
+3. **تأیید فنی ThermoMPNN** (مستقیم از مخزن رسمی Kuhlman-Lab): وزن عمومی thermoMPNN_default.pt، اسکریپت‌های رسمی custom_inference.py / SSM.py / thermompnn_benchmarking.py، dataset_splits/ (شامل فایل ممیزی هم‌ارزی S669↔MegaScale).
 4. **تحلیل شکاف** با موقعیت‌یابی صادقانه نسبت به نزدیک‌ترین کار (Ding 2026 — دامنه fitness، نه ΔΔG).
 5. **مستندسازی و commit**.
 
-### خروجی‌ها (کامیت‌های مرحله صفر)
+### یافته‌های کلیدی
+- **حکم: GO مشروط به ۸ اصلاح**.
+- شکاف واقعی اما باریک؛ نوآوری «دامنه‌محور»: پایداری ترمودینامیکی + مدل‌های آماده ΔΔG + selective ranking + bootstrap پروتئین‌محور.
+- داده کافی؛ فنی: فقط inference بدون آموزش مدل.
+
+### خروجی‌ها (commit ها)
 | SHA | پیام |
 | --- | --- |
 | 342cbe5 | Initial commit (auto-init) |
 | 8cf305d | stage 0: initialize repository (README, Agent instructions, FINAL_REPORT skeleton) |
 | f02bec9 | stage 0: add feasibility report and referenced sources |
-| (مرحله صفر، ادامه) | stage 0: add pre-registration decision log, progress log and directory skeletons |
+| (ادامه در پایین) | |
 
 ---
 
@@ -60,7 +68,7 @@
 6. ثبت D-012 تا D-017 در DECISIONS.md.
 
 ### فایل‌ها
-`src/thermorank/models/` (thermompnn.py، esm_zeroshot.py، vendor.py)، `scripts/download_data.py`، `scripts/stage1_smoke.py`، `results/stage1_smoke.json`. commit: 7dc8f6d.
+`src/thermorank/models/` (thermompnn.py، esm_zeroshot.py، vendor.py)، `scripts/download_data.py`، `scripts/stage1_smoke.py`، `results/stage1_smoke.json`.
 
 **معیار پذیرش مرحله ۱:** ✅ PASS (بازتولید 2OCJ < 1e-3 + جهت علامت تأیید + ثبت مستندات + commit).
 
@@ -74,7 +82,7 @@
 ### اقدامات و یافته‌ها
 1. **S669:** ۶۶۹ جهش تک‌نقطه‌ای در ۹۴ پروتئین (کپی رسمی `data_all/testing/s669_clean_dir.csv` از مخزن رسمی ThermoMPNN — provenance: Pancotti et al. 2022, DOI 10.1093/bib/bbab555؛ Zenodo از محیط مسدود است). قرارداد علامت: D-012.
 2. **ساختارها:** ۹۴/۹۴ فایل PDB از RCSB (files.rcsb.org).
-3. **ممیزی هم‌ارزی (D-013):** با فایل رسمی مؤلفان (`s669_vs_megascale_homologues.m8`): **۶/۹۴ پروتئین** هومولوگ ≥30% با آموزش MegaScale (1DIV, 1O6X, 2HBB, 2RPN, 2WQG, 5VP3؛ ۴ مورد ≥97%). → تحلیل اصلی روی **۸۸ پروتئین بدون هومولوگ**؛ حساسیت روی ۹۴. نتیجه در `results/homology_audit.json`. commit: 65c5f0b.
+3. **ممیزی هم‌ارزی (D-013):** با فایل رسمی مؤلفان (`s669_vs_megascale_homologues.m8`): **۶/۹۴ پروتئین** هومولوگ ≥30% با آموزش MegaScale (1DIV, 1O6X, 2HBB, 2RPN, 2WQG, 5VP3؛ ۴ مورد ≥97%). → تحلیل اصلی روی **۸۸ پروتئین بدون هومولوگ**؛ حساسیت روی ۹۴. نتیجه در `results/homology_audit.json`.
 
 ### فایل‌ها
 `scripts/homology_audit.py`، `results/homology_audit.json`، داده‌ها (خارج از git: data/raw, data/structures).
@@ -83,7 +91,82 @@
 
 ---
 
-## قدم بعدی — مرحله ۳: اجرای مدل‌ها
-1. ThermoMPNN روی ۸۸+۶ پروتئین: پاس قطعی + MC-dropout (۲۰ پاس، proxy — D-005) → `results/cache/tm_predictions.csv`.
-2. ESM-2 ensemble {8M, 35M, 150M} (WT-marginal — D-015) → `results/cache/esm_llr.csv`.
-3. ثبت PROGRESS و commit.
+---
+
+## مرحله ۳ — اجرای مدل‌ها — ✅ (2026-12-01)
+
+### شرح
+استنتاج کامل روی **هر ۹۴ پروتئین S669 (۶۶۹ جهش)** با هر دو بازوی MVP. **هیچ سنجه تصمیم‌محوری محاسبه نشد** (ارزیابی یک‌باره در مرحله ۴ طبق D-009).
+
+### اقدامات و یافته‌ها
+1. **بازوی ThermoMPNN** (`scripts/run_inference.py --arm tm`): پاس قطعی + **۲۰ پاس MC-dropout** (proxy — D-005) برای هر پروتئین؛ seeding هر پروتئین مستقل (`seed + crc32(pid)`) برای بازتولیدپذیری زیر اجرای chunked. نتیجه: **۹۴/۹۴ پروتئین، ۶۶۹/۶۶۹ جهش، ۰ خطا، ۰ unmapped** (۶۵۲ official_index + ۱۷ official_gap_hack). کش: `results/cache/tm_predictions.csv` (نسخه commitشده: `results/tm_predictions.csv`).
+2. **بازوی ESM** (`--arm esm`): ensemble ناهمگن ESM-2 {8M, 35M, 150M} با LLR نوع WT-marginal (D-014/D-015): **۳ × ۶۶۹ جهش، ۰ خطا**. کش: `results/cache/esm_llr.csv` (نسخه commitشده: `results/esm_predictions.csv`). مسیر GPU (نوت‌بوک Colab): ESM-1v 5-seed با `--models esm1v_t33_650M_UR90S_1,...,_5`.
+3. **بازبینی خروجی‌ها (Agent.md §3.3)** (`scripts/inference_sanity.py` → `results/inference_report.json`): تطابق کامل کلیدها (truth/TM/ESM روی ۶۶۹ کلید)؛ توزیع/علامت/مقیاس سالم؛ Spearman تجمعی TM با حقیقت (قرارداد منفی=پایدارکننده) = **+0.479** (مثبت، هم‌جهت انتظار؛ مقاله ThermoMPNN روی S669 همبستگی بالاتر با تفکیک پروتئین گزارش می‌کند)؛ جهت LLR هر سه مدل ESM سازگار (Spearman بین −0.12 تا −0.29 با ddG → LLR بالاتر ↔ پایدارکننده‌تر)؛ MC-dropout σ غیرتباهیده (mean 0.20, max 0.64, ۰ مقدار صفر). **PASS** — هیچ تعدیلی بر پایه این اعداد انجام نشد (فقط بازبینی سلامت).
+4. بازیابی محیط پس از بازیافت سندباکس: وزن رسمی با md5 ثبت‌شده قبلی (da6f7cf2…) تطبیق داده شد.
+
+### فایل‌ها
+`scripts/run_inference.py`، `scripts/inference_sanity.py`، `src/thermorank/models/esm_zeroshot.py` (پشتیبانی cache/resume)، `results/{tm,esm}_predictions.csv`، `results/inference_report.json`.
+
+**معیار پذیرش مرحله ۳:** ✅ (پیش‌بینی کامل و بازبینی‌شده هر دو بازو + ثبت مستندات + commit).
+
+---
+
+---
+
+## مرحله ۴ — تحلیل یک‌باره پیش‌ثبت‌شده — ✅ (2026-12-01)
+
+### شرح
+پیش از ارزیابی واقعی، **کل خط لوله با ۴۷ تست pytest سبز شد** (شامل تست یک‌سره مصنوعی با تله‌های adversarial نهفته: موردی که A انتخاب می‌کند، B باید تنزل دهد و C باید از آن انصراف دهد — تست‌ها یک باگ واقعی در آماره bootstrap شناسایی و رفع کردند: شمارش آیتم به‌جای مضرب پروتئین). سپس ارزیابی **دقیقاً یک بار** روی پروتئین‌های test اجرا شد (D-009).
+
+### نتایج اصلی (test: ۶۲ پروتئین / ۳۳۷ جهش؛ prevalence پایدارکننده = 0.160؛ کالیبراسیون فقط روی cal: ۲۶ پروتئین)
+
+**بازوی ThermoMPNN (اصلی):**
+
+| سنجه | A (ساده) | B (آگاه از عدم‌قطعیت) | C (انتخابی کانفورمال) |
+| --- | --- | --- | --- |
+| P@5 | 0.60 [0.0, 0.8] | 0.80 [0.0, 1.0] | — (پوشش ۰) |
+| P@10 | **0.70** [0.3, 1.0] | 0.50 [0.1, 0.8] | — |
+| P@20 | 0.55 [0.25, 0.9] | 0.35 [0.1, 0.6] | — |
+| relP@5% | 0.290 | 0.261 | — |
+| Enrichment@10 | **4.37× [2.4, 11.1]** | — | — |
+
+- AUROC = 0.650؛ AUPRC = 0.335؛ Spearman تجمعی = 0.412 (میانگین درون‌پروتئینی = 0.333)؛ MAE = 1.25؛ RMSE = 1.75
+- **C در سطح کانفورمال ۹۰٪ پیش‌ثبت‌شده روی همه test انصراف می‌دهد** (q = 1.63؛ هیچ پیش‌بینی‌ای bound پایین‌تر از θ ندارد؛ پوشش مؤثر 0)؛ در عوض پوشش تجربی intervalها = **0.896 (هدف 0.90)** → تضمین معتبر اما بازه‌ها برای انتخاب top-K محافظه‌کارانه‌اند (عرض میانگین 6.1 kcal/mol).
+- **عدم‌قطعیت proxy با خطا همبستگی ضعیفی دارد** (Spearman(u, |err|) = 0.097؛ میانگین |err| در پنج‌ک‌های u: 1.03→1.37) → توضیح‌گر بی‌فایده بودن B.
+- آزمون‌های زوجی: **هیچ تفاوت معناداری** (تمام CIهای دلتا شامل 0؛ Wilcoxon B−A: p=0.157).
+
+**بازوی ESM-2 ensemble (فرعی، فقط A/B — D-018):** P@10: A = B = 0.30 [0.0, 0.5] — ضعیف‌تر از ThermoMPNN.
+
+**حساسیت:** θ=−0.3: A=0.70/B=0.50؛ θ=−1.0: A=0.60/B=0.40؛ مجموعه کامل ۹۴تایی: A=B=0.60 — الگوی اصلی پایدار.
+
+### تفسیر صادقانه (نتیجه منفی معتبر — D-008)
+رتبه‌بندی ساده ThermoMPNN روی پروتئین‌های ندیده به‌طور معنادار از تصادفی بهتر است (×4.4 در K=10)؛ اما عدم‌قطعیت proxy (MC-dropout + اختلاف بین مدل‌ها) در این تنظیم به hits@K کمکی نمی‌کند و کانفورمال ۹۰٪ برای بودجه آزمایشگاهی محافظه‌کارانه است. این یافته طبق پیش‌ثبت کامل گزارش می‌شود.
+
+### فایل‌ها
+`src/thermorank/analysis.py`، `scripts/run_analysis.py`، `results/metrics_primary.json` (کامل)، `results/metrics_table.csv`، `results/test_predictions.csv`، `figures/fig1..fig5`، تست‌ها (۴۷/۴۷ سبز).
+
+**معیار پذیرش مرحله ۴:** ✅ (اجرای یک‌باره + bootstrap کامل ۱۰,۰۰۰تایی + حساسیت‌ها + نمودارها + تست‌ها سبز).
+
+---
+
+## مرحله ۵ — گزارش نهایی، مستندسازی و تست پایانی — ✅ (2026-12-05)
+
+### شرح
+تکمیل مستندات پایانی پروژه: ثبت تصمیم‌های اجرا (D-021/D-022)، commit فایل‌های عددی کلیدی با راستی‌آزمایی byte-level، نگارش FINAL_REPORT کامل با نتایج واقعی، و تست پایانی.
+
+### اقدامات و یافته‌ها
+1. **D-021 — سیاست artifactها (اجرای Agent.md §8):** فایل‌های عددی کلیدی با تطبیق **git blob SHA** در مخزن ثبت شدند: `results/metrics_table.csv` (db9f83c1)، `results/topk_selections.csv` (8bf8784c)، `results/metrics_primary.json` (c6df2f9b)، `figures/fig_patk_ab.svg` (424e2df6) + مولد آن `scripts/make_fig_patk.py`. کش‌های خام پیش‌بینی و مجموعه کامل نمودارهای matplotlib (fig1..fig5) خارج از git باقی ماندند (بازتولید قطعی با کد commit شده، seed=42). دلیل ثبت SVG فشرده به‌جای سه SVG بزرگ: کانال commit متن را دوباره base64 می‌کند (PNG عملاً غیرقابل انتقال؛ با پروب تجربی تأیید شد).
+2. **D-022 — سند اجرای یک‌باره:** اجرا دقیقاً مطابق پیش‌ثبت (صفر تغییر post-hoc)؛ determinism check (اجرای مجدد کامل با seed یکسان → متریک‌ها deep-equal)؛ راستی‌آزمایی مستقل اعداد headline مستقیماً از `test_predictions.csv` (P@5/10/20 برای A و B مطابقت کامل)؛ استراتژی C تحلیل‌برانگیز (پوشش ۰، هر ۳۳۷ مورد انصراف) مطابق D-008 بدون نجات post-hoc گزارش شد؛ دو خطای رونویسی در commit میانی `metrics_table.csv` با مکانیزم SHA-verify کشف و در commit `545ef48` اصلاح شد (زنجیره کامل در تاریخچه).
+3. **FINAL_REPORT.md:** تکمیل کامل با نتایج واقعی — خلاصه اجرایی، توصیف داده، روش‌ها (استراتژی‌های A/B/C)، نتایج کامل با فواصل BCa، تحلیل آماری، تفسیر صادقانه (نتیجه منفی معتبر طبق D-008)، محدودیت‌ها، بازتولیدپذیری و سهم علمی.
+4. **تست پایانی:** مجموعه تست کامل **۴۷/۴۷ سبز** (pytest)؛ خلاصه نهایی پروژه.
+
+### فایل‌ها
+`FINAL_REPORT.md`، `reports/DECISIONS.md` (D-021/D-022)، `reports/PROGRESS.md`، `README.md`، فایل‌های عددی SHA-verify شده در `results/` و `figures/`.
+
+**معیار پذیرش مرحله ۵:** ✅ (گزارش نهایی کامل + مستندات + تست پایانی سبز + artifactهای عددی SHA-verify شده).
+
+---
+
+## وضعیت پایانی پروژه (2026-12-05)
+
+**✅ هر پنج مرحله تکمیل شد.** خروجی علمی اصلی: رتبه‌بندی ساده ThermoMPNN روی پروتئین‌های ندیده به‌طور معنادار از تصادفی بهتر است (Enrichment@10 ≈ ×4.4) اما عدم‌قطعیت proxy (MC-dropout + اختلاف بین مدل‌ها) به hits@K کمکی نمی‌کند (تمام تفاوت‌ها غیرمعنادار) و کانفورمال ۹۰٪ در این تنظیم بیش از حد محافظه‌کارانه است (پوشش ۰). نتیجه منفی، معتبر و مطابق پیش‌ثبت گزارش شد. مسیرهای ادامه: FINAL_REPORT §Future Work (نوت‌بوک Colab/GPU با ESM-1v 5-seed و mmseqs2 مستقل، ensemble قوی‌تر، کالیبراسیون هم‌ارزی‌آگاهانه).
