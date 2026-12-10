@@ -152,7 +152,10 @@ def main() -> int:
               "hbond_wt", "hbond_cap_delta", "n_heavy_atoms", "res_complete",
               "status", "feature_version"]
     with open(OUT_CSV, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields)
+        # lineterminator="\n" (D-206b): byte-stable LF artifact; the csv
+        # module's default dialect emits CRLF, which is fragile in transit
+        # and inconsistent with the committed V1 caches (all LF).
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(out_rows)
 
