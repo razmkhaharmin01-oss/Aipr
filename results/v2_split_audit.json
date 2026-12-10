@@ -1,0 +1,918 @@
+{
+  "purpose": "V2 stage 2: internal cal<->test homology audit within S669 (V2_AUDIT leakage register L3; decisions D-201/D-202)",
+  "method": {
+    "substitution": "Smith-Waterman local, BLOSUM62, gap open -11 / extend -1",
+    "library": "Biopython PairwiseAligner (C implementation)",
+    "no_prefilter": true,
+    "primary_threshold": {
+      "identity": 0.3,
+      "coverage": 0.8
+    },
+    "secondary_reporting_thresholds": [
+      0.4,
+      0.5,
+      0.9
+    ],
+    "sequence_convention": "observed standard residues of target chain, MSE->M, unmodeled residues absent",
+    "deterministic": true,
+    "independent_confirmation": "mmseqs2 easy-cluster re-run in the V2 Colab notebook (stage 7)"
+  },
+  "sequences": {
+    "n_proteins_extracted": 94,
+    "n_clean": 88,
+    "n_excluded_in_fasta": 6,
+    "extraction_failures": [],
+    "fasta_artifact": "results/v2_s669_chain_sequences.fasta",
+    "length_stats": {
+      "min": 31,
+      "max": 540,
+      "mean": 150.8
+    }
+  },
+  "v1_split_reconstruction": {
+    "cal_proteins": 26,
+    "test_proteins": 62,
+    "cal_mutations": 182,
+    "test_mutations": 337,
+    "matches_metrics_primary": true,
+    "cal_ids": [
+      "1A7VA",
+      "1F8IA",
+      "1GUAB",
+      "1IOJA",
+      "1IR3A",
+      "1JLVA",
+      "1N88A",
+      "1OSIA",
+      "1PRGA",
+      "1R2YA",
+      "1XWSA",
+      "1XXNA",
+      "2BJDA",
+      "2C9QA",
+      "2KJ3A",
+      "2MPCA",
+      "2OUOA",
+      "2PR5A",
+      "2ZTAA",
+      "3C2IA",
+      "3D2AA",
+      "3D3BA",
+      "3K82A",
+      "3O39A",
+      "4BJXA",
+      "4WAAA"
+    ],
+    "test_ids": [
+      "1A0FA",
+      "1BA3A",
+      "1BFMA",
+      "1BNLA",
+      "1D5GA",
+      "1DXXA",
+      "1EKGA",
+      "1FH5H",
+      "1FRDA",
+      "1FT8A",
+      "1FXAA",
+      "1G3PA",
+      "1GLUA",
+      "1GWYA",
+      "1H0XA",
+      "1HCQA",
+      "1ITMA",
+      "1IV7B",
+      "1IV9A",
+      "1J8IA",
+      "1JL9A",
+      "1L6HA",
+      "1LVMA",
+      "1N18A",
+      "1NM1A",
+      "1O1UA",
+      "1PFLA",
+      "1PREA",
+      "1R6RA",
+      "1SPDA",
+      "1X0JA",
+      "1XZOA",
+      "2ARFA",
+      "2CLRB",
+      "2DVVA",
+      "2H3FA",
+      "2JIEA",
+      "2JUCA",
+      "2KS4A",
+      "2LTBA",
+      "2M5SA",
+      "2N7ZA",
+      "2NTEA",
+      "2PTLA",
+      "2VY0A",
+      "3BCIA",
+      "3BN0A",
+      "3DV0I",
+      "3ECUA",
+      "3FISA",
+      "3G1GA",
+      "3L15B",
+      "3MONB",
+      "3S4MA",
+      "3S92A",
+      "4BUQA",
+      "4HE7A",
+      "4N6V0",
+      "4YEEA",
+      "4YEFA",
+      "5JXBA",
+      "5OAQA"
+    ]
+  },
+  "pairwise": {
+    "n_pairs_computed": 3828,
+    "n_edges_primary_threshold": 30,
+    "n_near_miss_pairs_id_ge_0.25_cov_ge_0.5": 148
+  },
+  "crossings_at_identity_thresholds": {
+    "0.30": [
+      {
+        "cal": "2OUOA",
+        "test": "1X0JA",
+        "identity": 0.4444,
+        "coverage": 0.973,
+        "aligned_len": 108,
+        "matches": 48
+      },
+      {
+        "cal": "2OUOA",
+        "test": "2DVVA",
+        "identity": 0.8333,
+        "coverage": 0.973,
+        "aligned_len": 108,
+        "matches": 90
+      },
+      {
+        "cal": "2OUOA",
+        "test": "3S92A",
+        "identity": 0.8091,
+        "coverage": 1.0,
+        "aligned_len": 110,
+        "matches": 89
+      },
+      {
+        "cal": "2ZTAA",
+        "test": "2LTBA",
+        "identity": 0.3871,
+        "coverage": 1.0,
+        "aligned_len": 31,
+        "matches": 12
+      },
+      {
+        "cal": "3D3BA",
+        "test": "3FISA",
+        "identity": 0.3538,
+        "coverage": 0.8904,
+        "aligned_len": 65,
+        "matches": 23
+      },
+      {
+        "cal": "3K82A",
+        "test": "1D5GA",
+        "identity": 0.3373,
+        "coverage": 0.8646,
+        "aligned_len": 83,
+        "matches": 28
+      },
+      {
+        "cal": "3K82A",
+        "test": "5JXBA",
+        "identity": 1.0,
+        "coverage": 0.9588,
+        "aligned_len": 93,
+        "matches": 93
+      },
+      {
+        "cal": "4BJXA",
+        "test": "1X0JA",
+        "identity": 0.8018,
+        "coverage": 0.9737,
+        "aligned_len": 111,
+        "matches": 89
+      },
+      {
+        "cal": "4BJXA",
+        "test": "2DVVA",
+        "identity": 0.4896,
+        "coverage": 0.8571,
+        "aligned_len": 96,
+        "matches": 47
+      },
+      {
+        "cal": "4BJXA",
+        "test": "3S92A",
+        "identity": 0.4388,
+        "coverage": 0.8909,
+        "aligned_len": 98,
+        "matches": 43
+      }
+    ],
+    "0.40": [
+      {
+        "cal": "2OUOA",
+        "test": "1X0JA",
+        "identity": 0.4444,
+        "coverage": 0.973,
+        "aligned_len": 108,
+        "matches": 48
+      },
+      {
+        "cal": "2OUOA",
+        "test": "2DVVA",
+        "identity": 0.8333,
+        "coverage": 0.973,
+        "aligned_len": 108,
+        "matches": 90
+      },
+      {
+        "cal": "2OUOA",
+        "test": "3S92A",
+        "identity": 0.8091,
+        "coverage": 1.0,
+        "aligned_len": 110,
+        "matches": 89
+      },
+      {
+        "cal": "3K82A",
+        "test": "5JXBA",
+        "identity": 1.0,
+        "coverage": 0.9588,
+        "aligned_len": 93,
+        "matches": 93
+      },
+      {
+        "cal": "4BJXA",
+        "test": "1X0JA",
+        "identity": 0.8018,
+        "coverage": 0.9737,
+        "aligned_len": 111,
+        "matches": 89
+      },
+      {
+        "cal": "4BJXA",
+        "test": "2DVVA",
+        "identity": 0.4896,
+        "coverage": 0.8571,
+        "aligned_len": 96,
+        "matches": 47
+      },
+      {
+        "cal": "4BJXA",
+        "test": "3S92A",
+        "identity": 0.4388,
+        "coverage": 0.8909,
+        "aligned_len": 98,
+        "matches": 43
+      }
+    ],
+    "0.50": [
+      {
+        "cal": "2OUOA",
+        "test": "2DVVA",
+        "identity": 0.8333,
+        "coverage": 0.973,
+        "aligned_len": 108,
+        "matches": 90
+      },
+      {
+        "cal": "2OUOA",
+        "test": "3S92A",
+        "identity": 0.8091,
+        "coverage": 1.0,
+        "aligned_len": 110,
+        "matches": 89
+      },
+      {
+        "cal": "3K82A",
+        "test": "5JXBA",
+        "identity": 1.0,
+        "coverage": 0.9588,
+        "aligned_len": 93,
+        "matches": 93
+      },
+      {
+        "cal": "4BJXA",
+        "test": "1X0JA",
+        "identity": 0.8018,
+        "coverage": 0.9737,
+        "aligned_len": 111,
+        "matches": 89
+      }
+    ],
+    "0.90": [
+      {
+        "cal": "3K82A",
+        "test": "5JXBA",
+        "identity": 1.0,
+        "coverage": 0.9588,
+        "aligned_len": 93,
+        "matches": 93
+      }
+    ]
+  },
+  "homology_components_primary_threshold": [
+    {
+      "proteins": [
+        "1X0JA",
+        "2DVVA",
+        "2OUOA",
+        "3S92A",
+        "4BJXA"
+      ],
+      "n_proteins": 5,
+      "n_mutations": 12
+    },
+    {
+      "proteins": [
+        "1BFMA",
+        "1IV7B",
+        "1IV9A",
+        "3MONB"
+      ],
+      "n_proteins": 4,
+      "n_mutations": 8
+    },
+    {
+      "proteins": [
+        "1D5GA",
+        "3K82A",
+        "5JXBA"
+      ],
+      "n_proteins": 3,
+      "n_mutations": 7
+    },
+    {
+      "proteins": [
+        "1N18A",
+        "1SPDA",
+        "3ECUA"
+      ],
+      "n_proteins": 3,
+      "n_mutations": 7
+    },
+    {
+      "proteins": [
+        "2BJDA",
+        "2LTBA",
+        "2ZTAA"
+      ],
+      "n_proteins": 3,
+      "n_mutations": 17
+    },
+    {
+      "proteins": [
+        "1EKGA",
+        "3S4MA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 8
+    },
+    {
+      "proteins": [
+        "1FRDA",
+        "1FXAA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 12
+    },
+    {
+      "proteins": [
+        "1GLUA",
+        "1HCQA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "1GWYA",
+        "2KS4A"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "1NM1A",
+        "3DV0I"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 33
+    },
+    {
+      "proteins": [
+        "3D3BA",
+        "3FISA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 6
+    },
+    {
+      "proteins": [
+        "3L15B",
+        "5OAQA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "4YEEA",
+        "4YEFA"
+      ],
+      "n_proteins": 2,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "1A0FA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1A7VA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 13
+    },
+    {
+      "proteins": [
+        "1BA3A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "1BNLA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1DXXA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1F8IA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1FH5H"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1FT8A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 13
+    },
+    {
+      "proteins": [
+        "1G3PA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 27
+    },
+    {
+      "proteins": [
+        "1GUAB"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 49
+    },
+    {
+      "proteins": [
+        "1H0XA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "1IOJA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1IR3A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1ITMA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "1J8IA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 6
+    },
+    {
+      "proteins": [
+        "1JL9A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1JLVA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "1L6HA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "1LVMA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 5
+    },
+    {
+      "proteins": [
+        "1N88A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 17
+    },
+    {
+      "proteins": [
+        "1O1UA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 6
+    },
+    {
+      "proteins": [
+        "1OSIA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "1PFLA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 5
+    },
+    {
+      "proteins": [
+        "1PREA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1PRGA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 7
+    },
+    {
+      "proteins": [
+        "1R2YA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "1R6RA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "1XWSA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "1XXNA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 5
+    },
+    {
+      "proteins": [
+        "1XZOA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "2ARFA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "2C9QA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "2CLRB"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "2H3FA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "2JIEA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 51
+    },
+    {
+      "proteins": [
+        "2JUCA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "2KJ3A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 9
+    },
+    {
+      "proteins": [
+        "2M5SA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "2MPCA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "2N7ZA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "2NTEA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "2PR5A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 17
+    },
+    {
+      "proteins": [
+        "2PTLA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 68
+    },
+    {
+      "proteins": [
+        "2VY0A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "3BCIA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "3BN0A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 1
+    },
+    {
+      "proteins": [
+        "3C2IA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 12
+    },
+    {
+      "proteins": [
+        "3D2AA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "3G1GA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 4
+    },
+    {
+      "proteins": [
+        "3O39A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 6
+    },
+    {
+      "proteins": [
+        "4BUQA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 2
+    },
+    {
+      "proteins": [
+        "4HE7A"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "4N6V0"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    },
+    {
+      "proteins": [
+        "4WAAA"
+      ],
+      "n_proteins": 1,
+      "n_mutations": 3
+    }
+  ],
+  "test_internal_components": 47,
+  "v2_split": {
+    "rule": "D-202 cluster-aware split (seed=42, cal_frac=0.30)",
+    "n_components": 67,
+    "n_giant_components": 0,
+    "giant_components": [],
+    "target_cal_mutations": 156,
+    "cal_mutations": 156,
+    "cal_mutation_share": 0.3006,
+    "test_mutations": 363,
+    "cal_proteins": [
+      "1EKGA",
+      "1FH5H",
+      "1FT8A",
+      "1GWYA",
+      "1H0XA",
+      "1IR3A",
+      "1ITMA",
+      "1J8IA",
+      "1JLVA",
+      "1L6HA",
+      "1N18A",
+      "1OSIA",
+      "1PFLA",
+      "1R2YA",
+      "1SPDA",
+      "2ARFA",
+      "2BJDA",
+      "2JIEA",
+      "2JUCA",
+      "2KJ3A",
+      "2KS4A",
+      "2LTBA",
+      "2N7ZA",
+      "2NTEA",
+      "2ZTAA",
+      "3D2AA",
+      "3ECUA",
+      "3O39A",
+      "3S4MA",
+      "4HE7A"
+    ],
+    "test_proteins": [
+      "1A0FA",
+      "1A7VA",
+      "1BA3A",
+      "1BFMA",
+      "1BNLA",
+      "1D5GA",
+      "1DXXA",
+      "1F8IA",
+      "1FRDA",
+      "1FXAA",
+      "1G3PA",
+      "1GLUA",
+      "1GUAB",
+      "1HCQA",
+      "1IOJA",
+      "1IV7B",
+      "1IV9A",
+      "1JL9A",
+      "1LVMA",
+      "1N88A",
+      "1NM1A",
+      "1O1UA",
+      "1PREA",
+      "1PRGA",
+      "1R6RA",
+      "1X0JA",
+      "1XWSA",
+      "1XXNA",
+      "1XZOA",
+      "2C9QA",
+      "2CLRB",
+      "2DVVA",
+      "2H3FA",
+      "2M5SA",
+      "2MPCA",
+      "2OUOA",
+      "2PR5A",
+      "2PTLA",
+      "2VY0A",
+      "3BCIA",
+      "3BN0A",
+      "3C2IA",
+      "3D3BA",
+      "3DV0I",
+      "3FISA",
+      "3G1GA",
+      "3K82A",
+      "3L15B",
+      "3MONB",
+      "3S92A",
+      "4BJXA",
+      "4BUQA",
+      "4N6V0",
+      "4WAAA",
+      "4YEEA",
+      "4YEFA",
+      "5JXBA",
+      "5OAQA"
+    ]
+  },
+  "decision": "V2 cluster-aware split built (D-202 rule 3): cal 30p/156m, test 58p/363m; verified zero cluster crossings by construction."
+}
