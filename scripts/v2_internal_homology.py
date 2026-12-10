@@ -5,7 +5,7 @@ Closes V2_AUDIT leakage-register item L3: the V1 random protein-level split
 (seed=42, D-017) was never audited for HOMOLOGY between calibration and test
 proteins. This script:
 
- 1. downloads the S669 CSV (best-effort, for later stages) and the 94
+ 1. downloads the S669 CSV (best-eff, for later stages) and the 94
     experimental PDB structures from RCSB if missing;
  2. extracts target-chain sequences (D-201.1) and writes them to
     results/v2_s669_chain_sequences.fasta (committed artifact);
@@ -115,7 +115,7 @@ def main() -> int:
     with OUT_FASTA.open("w") as fh:
         for pid in sorted(seqs):
             tag = "excluded" if pid in excluded else "clean"
-            fh.write(f">{pid} chain={pid[4]} len={len(seqs[pid])} status={tag}\n")
+            fh.write(f"> {pid} chain={pid[4]} len={len(seqs[pid])} status={tag}\n")
             s = seqs[pid]
             for i in range(0, len(s), 60):
                 fh.write(s[i:i + 60] + "\n")
@@ -255,7 +255,7 @@ def main() -> int:
         "v2_split": v2_split,
         "decision": decision,
     }
-    OUT_JSON.write_text(json.dumps(report, indent=2))
+    OUT_JSON.write_text(json.dumps(report, indent=2) + "\n")  # trailing newline: POSIX text file + matches committed artifact (V1 D-021 SHA discipline)
     print(f"[out] wrote {OUT_JSON} | total {time.time()-t0:.0f}s")
     return 0
 
