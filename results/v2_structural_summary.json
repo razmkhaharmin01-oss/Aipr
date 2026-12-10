@@ -1,0 +1,89 @@
+{
+ "feature_distributions": {
+  "clash_risk": {
+   "max": 110.668764,
+   "mean": 6.758834869955157,
+   "median": 0.0,
+   "min": 0.0,
+   "q25": 0.0,
+   "q75": 2.662671
+  },
+  "dvol": {
+   "max": 116.7,
+   "mean": -24.731390134529146,
+   "median": -26.7,
+   "min": -139.2,
+   "q25": -55.2,
+   "q75": 5.4
+  },
+  "hbond_cap_delta": {
+   "max": 3,
+   "mean": -0.5186846038863976,
+   "median": 0,
+   "min": -3,
+   "q25": -2,
+   "q75": 0
+  },
+  "hbond_wt": {
+   "max": 7,
+   "mean": 0.624813153961136,
+   "median": 0,
+   "min": 0,
+   "q25": 0,
+   "q75": 1
+  },
+  "n_atoms_5a": {
+   "max": 269,
+   "mean": 134.12107623318386,
+   "median": 133,
+   "min": 47,
+   "q25": 108,
+   "q75": 155
+  },
+  "n_neighbors_8a": {
+   "max": 48,
+   "mean": 22.146487294469356,
+   "median": 22,
+   "min": 6,
+   "q25": 17,
+   "q75": 28
+  },
+  "rel_sasa": {
+   "max": 0.908643,
+   "mean": 0.27506196412556055,
+   "median": 0.249551,
+   "min": 0.0,
+   "q25": 0.061578,
+   "q75": 0.426706
+  }
+ },
+ "feature_version": 1,
+ "limitations": [
+  "SS classes are AUTHOR annotations (HELIX/SHEET records), not DSSP",
+  "all features are computed on the ISOLATED target chain: inter-chain contacts, het ligands and solvent are excluded",
+  "clash_risk is a documented heuristic (volume increase x burial); no side-chain rebuilding was performed",
+  "hbond_wt uses a distance-only N/O<=3.5A criterion (permissive proxy; hydrogens/angles unavailable in most PDB files)",
+  "hydrogens stripped; DisorderedAtom representatives used for alternate locations (documented Biopython behaviour)"
+ ],
+ "map_path_distribution": {
+  "official_gap_hack": 55,
+  "official_index": 614
+ },
+ "n_chains_without_ss_records": 0,
+ "n_ok": 669,
+ "n_residues_incomplete": 4,
+ "n_sasa_failed_chains": 0,
+ "n_total": 669,
+ "n_unmapped": 0,
+ "provenance": {
+  "s669_csv_md5": "1d2d5070328d5c01074f5c159ab6fab2",
+  "seq_idx_hard_check": "recomputed == results/tm_predictions.csv for all mutations",
+  "structures": "94 experimental PDBs from files.rcsb.org (manifest: data/structures/manifest_md5.txt)"
+ },
+ "purpose": "V2 stage 4: D-205 structural features (all 669 S669 mutations)",
+ "ss_class_counts": {
+  "helix": 237,
+  "other": 237,
+  "sheet": 195
+ }
+}
