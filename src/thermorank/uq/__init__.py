@@ -1,4 +1,4 @@
-# Uncertainty quantification: conformal (calibrated) + disagreement (proxy).
+"""Uncertainty quantification: conformal (calibrated) + disagreement (proxy).
 
 V1 pieces: :mod:`.conformal` (mutation-level split conformal) and
 :mod:`.disagreement` (cross-model proxy).

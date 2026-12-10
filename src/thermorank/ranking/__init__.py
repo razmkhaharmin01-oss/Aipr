@@ -1,4 +1,4 @@
-# Decision strategies A/B/C and decision-centric metrics.
+"""Decision strategies A/B/C and decision-centric metrics."""
 from .metrics import (auprc, auroc, benjamini_hochberg, enrichment_at_k,
                       labels_dict, labels_from_ddg, per_protein_topk_keys,
                       pool_prevalence, precision_at_k, recall_at_k,
