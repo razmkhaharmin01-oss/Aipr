@@ -81,7 +81,7 @@
 دریافت مجموعه کور S669، ساختارها و ممیزی الزامی هم‌پوشانی با داده آموزشی (D-006).
 
 ### اقدامات و یافته‌ها
-1. **S669:** ۶۶۹ جهش تک‌نقطه‌ای در ۹۴ پروتئین (کپی رسمی `data_all/testing/s669_clean_dir.csv` از مخزن رسمی ThermoMPNN — provenance: Pancotti et al. 2022، DOI 10.1093/bib/bbab555؛ Zenodo از محیط مسدود است). قرارداد علامت: D-012.
+1. **S669:** ۶۶۹ جهش تک‌نقطه‌ای در ۹۴ پروتئین (کپی رسمی `data_all/testing/s669_clean_dir.csv` از مخزن رسمی ThermoMPNN — provenance: Pancotti et al. 2022, DOI 10.1093/bib/bbab555؛ Zenodo از محیط مسدود است). قرارداد علامت: D-012.
 2. **ساختارها:** ۹۴/۹۴ فایل PDB از RCSB (files.rcsb.org).
 3. **ممیزی هم‌ارزی (D-013):** با فایل رسمی مؤلفان (`s669_vs_megascale_homologues.m8`): **۶/۹۴ پروتئین** هومولوگ ≥30% با آموزش MegaScale (1DIV, 1O6X, 2HBB, 2RPN, 2WQG, 5VP3؛ ۴ مورد ≥97%). → تحلیل اصلی روی **۸۸ پروتئین بدون هومولوگ**؛ حساسیت روی ۹۴. نتیجه در `results/homology_audit.json`.
 
