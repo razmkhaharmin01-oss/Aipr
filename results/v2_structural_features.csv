@@ -179,7 +179,7 @@ protein_id,mutation,seq_idx,map_path,res_author,rel_sasa,abs_sasa,ss_class,ss_re
 1GUAB,V69A,13,official_index,69,0.449633,78.2362,sheet,True,16,101,-51.4,0.0,0,0,7,True,ok,1
 1GUAB,V70A,14,official_index,70,0.083285,14.491539,sheet,True,25,124,-51.4,0.0,0,0,7,True,ok,1
 1GUAB,V72A,16,official_index,72,0.061578,10.71459,other,True,22,116,-51.4,0.0,0,0,7,True,ok,1
-1GUUB,V72I,16,official_index,72,0.061578,10.71459,other,True,22,116,26.7,25.055865,0,0,7,True,ok,1
+1GUAB,V72I,16,official_index,72,0.061578,10.71459,other,True,22,116,26.7,25.055865,0,0,7,True,ok,1
 1GUAB,V98A,42,official_index,98,0.006285,1.093588,sheet,True,31,160,-51.4,0.0,0,0,7,True,ok,1
 1GWYA,A8D,7,official_index,8,0.358025,46.185182,sheet,True,19,100,22.5,14.444445,0,2,5,True,ok,1
 1H0XA,P18A,9,official_index,18,0.554446,88.15686,helix,True,12,99,-24.1,0.0,0,0,7,True,ok,1
