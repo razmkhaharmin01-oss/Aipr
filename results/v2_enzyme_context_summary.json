@@ -1,0 +1,102 @@
+{
+ "conservation": {
+  "n_values_available": 0,
+  "note": "deferred to the Colab/GPU path (ESM-2 conditional entropy per position); no local proxy fabricated",
+  "source": "deferred_colab"
+ },
+ "coverage": {
+  "mutations_site_member": 28,
+  "mutations_with_ligand_distance": 359,
+  "mutations_with_metal": 206,
+  "proteins_with_ligand": 49,
+  "proteins_with_site_records": 44,
+  "site_entries_unresolved_total": 0
+ },
+ "feature_distributions": {
+  "d_lig_min_a": {
+   "max": 58.61676,
+   "mean": 14.704403420612815,
+   "median": 9.52189,
+   "min": 1.960485,
+   "q25": 6.429664,
+   "q75": 17.631581
+  },
+  "d_lig_nobuf_min_a": {
+   "max": 58.61676,
+   "mean": 14.788099129310345,
+   "median": 9.582348,
+   "min": 1.960485,
+   "q25": 6.429664,
+   "q75": 17.6316
+  },
+  "d_metal_min_a": {
+   "max": 58.61676,
+   "mean": 16.65667763106796,
+   "median": 12.111445,
+   "min": 1.960485,
+   "q25": 7.607384,
+   "q75": 18.616049
+  },
+  "d_site_min_a": {
+   "max": 34.292161,
+   "mean": 7.236484034364262,
+   "median": 6.562478,
+   "min": 0.0,
+   "q25": 3.044243,
+   "q75": 9.991751
+  },
+  "n_lig_groups_8a": {
+   "max": 3.0,
+   "mean": 0.22720478325859492,
+   "median": 0.0,
+   "min": 0.0,
+   "q25": 0.0,
+   "q75": 0.0
+  }
+ },
+ "feature_version": 1,
+ "limitations": [
+  "contextual descriptors only \u2014 NOT activity prediction; ligand proximity does not imply functional relevance (D-207 scope)",
+  "ligand presence depends on crystallization conditions; apo structures yield NaN (recorded, never imputed)",
+  "SITE records are depositor annotations: heterogeneous, sometimes absent; chain-agnostic matching is documented (homomer-equivalent; hetero-oligomer false matches possible)",
+  "distances reach HETATM atoms in ANY chain without biological-assembly reconstruction (crystallographic neighbours may appear)",
+  "buffer/halide groups are removed only from the nobuf distance variant (dual view, never silently dropped)",
+  "conservation deferred to the GPU/Colab path (interface only)"
+ ],
+ "map_path_distribution": {
+  "official_gap_hack": 55,
+  "official_index": 614
+ },
+ "n_ok": 669,
+ "n_total": 669,
+ "n_unmapped": 0,
+ "nearest_ligand_class_counts": {
+  "cofactor": 14,
+  "metal": 182,
+  "none": 310,
+  "other_het": 163
+ },
+ "nearest_ligand_top": {
+  "5CM": 12,
+  "ACE": 14,
+  "CA": 39,
+  "CD": 10,
+  "DTT": 7,
+  "FES": 12,
+  "FMN": 12,
+  "G2F": 51,
+  "HEC": 13,
+  "K": 31,
+  "MG": 14,
+  "SO4": 9,
+  "SRT": 5,
+  "TRO": 24,
+  "ZN": 52
+ },
+ "provenance": {
+  "s669_csv_md5": "1d2d5070328d5c01074f5c159ab6fab2",
+  "seq_idx_hard_check": "recomputed == results/tm_predictions.csv for all mutations",
+  "structures": "94 experimental PDBs from files.rcsb.org (manifest: data/structures/manifest_md5.txt)"
+ },
+ "purpose": "V2 stage 5: D-207 enzyme-context features (all 669 S669 mutations)"
+}
