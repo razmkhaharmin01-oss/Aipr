@@ -99,7 +99,7 @@ protein_id,mutation,seq_idx,map_path,res_author,rel_sasa,abs_sasa,ss_class,ss_re
 1FXAA,E95K,94,official_index,95,0.724365,161.533431,helix,True,11,76,30.2,8.324172,0,-1,9,True,ok,1
 1FXAA,F65A,64,official_index,65,0.345909,83.018219,other,True,22,154,-101.3,0.0,0,0,11,True,ok,1
 1FXAA,F65I,64,official_index,65,0.345909,83.018219,other,True,22,154,-23.2,0.0,0,0,11,True,ok,1
-1FXAA,F65W,64,official_index,65,0.345909,83.018219,other,True,22,154,37.9,24.7904,0,1,11,True,ok,1
+1FXAA,F65W,64,official_index,65,0.345909,83.018219,other,True,22,154,37.9,24.79004,0,1,11,True,ok,1
 1FXAA,F65Y,64,official_index,65,0.345909,83.018219,other,True,22,154,3.7,2.420136,0,2,11,True,ok,1
 1FXAA,R42A,41,official_index,42,0.301731,82.674391,other,True,23,130,-84.8,0.0,3,-3,11,True,ok,1
 1FXAA,R42H,41,official_index,42,0.301731,82.674391,other,True,23,130,-20.2,0.0,3,0,11,True,ok,1
@@ -179,7 +179,7 @@ protein_id,mutation,seq_idx,map_path,res_author,rel_sasa,abs_sasa,ss_class,ss_re
 1GUAB,V69A,13,official_index,69,0.449633,78.2362,sheet,True,16,101,-51.4,0.0,0,0,7,True,ok,1
 1GUAB,V70A,14,official_index,70,0.083285,14.491539,sheet,True,25,124,-51.4,0.0,0,0,7,True,ok,1
 1GUAB,V72A,16,official_index,72,0.061578,10.71459,other,True,22,116,-51.4,0.0,0,0,7,True,ok,1
-1GUAB,V72I,16,official_index,72,0.061578,10.71459,other,True,22,116,26.7,25.055865,0,0,7,True,ok,1
+1GUUB,V72I,16,official_index,72,0.061578,10.71459,other,True,22,116,26.7,25.055865,0,0,7,True,ok,1
 1GUAB,V98A,42,official_index,98,0.006285,1.093588,sheet,True,31,160,-51.4,0.0,0,0,7,True,ok,1
 1GWYA,A8D,7,official_index,8,0.358025,46.185182,sheet,True,19,100,22.5,14.444445,0,2,5,True,ok,1
 1H0XA,P18A,9,official_index,18,0.554446,88.15686,helix,True,12,99,-24.1,0.0,0,0,7,True,ok,1
@@ -546,7 +546,7 @@ protein_id,mutation,seq_idx,map_path,res_author,rel_sasa,abs_sasa,ss_class,ss_re
 2WQGA,K14G,13,official_index,14,0.364253,85.963714,helix,True,25,174,-108.5,0.0,0,-1,9,True,ok,1
 2WQGA,K19A,18,official_index,19,0.659456,155.631635,helix,True,14,108,-80.0,0.0,0,-1,9,True,ok,1
 2WQGA,K28A,27,official_index,28,0.233056,55.001119,helix,True,23,166,-80.0,0.0,1,-1,9,True,ok,1
-2WQGA,L13A,12,official_index,12,0.0,0.0,helix,True,29,202,-78.1,0.0,0,0,8,True,ok,1
+2WQGA,L13A,12,official_index,13,0.0,0.0,helix,True,29,202,-78.1,0.0,0,0,8,True,ok,1
 2WQGA,L16A,15,official_index,16,0.167549,33.677421,helix,True,25,177,-78.1,0.0,0,0,8,True,ok,1
 2WQGA,L8A,7,official_index,8,0.315152,63.345579,other,True,15,131,-78.1,0.0,0,0,8,True,ok,1
 2WQGA,Q12A,11,official_index,12,0.471064,105.989495,helix,True,18,143,-55.2,0.0,0,-2,9,True,ok,1
@@ -637,11 +637,11 @@ protein_id,mutation,seq_idx,map_path,res_author,rel_sasa,abs_sasa,ss_class,ss_re
 3L15B,Y442H,221,official_gap_hack,442,0.16251,42.740086,sheet,True,26,211,-40.4,0.0,1,1,12,True,ok,1
 3MONB,R39G,38,official_index,39,0.564324,154.624855,other,True,13,95,-113.3,0.0,1,-3,11,True,ok,1
 3MONB,W3C,2,official_index,3,0.459329,130.908897,sheet,True,12,144,-119.3,0.0,0,0,14,True,ok,1
-3O39A,F115I,86,official_index,115,0.239824,57.557547,helix,True,24,150,-23.2,0.0,0,0,11,True,ok,1
-3O39A,F115L,86,official_index,115,0.239824,57.557547,helix,True,24,150,-23.2,0.0,0,0,11,True,ok,1
+3O39A,F115I,86,official_index,115,0.239824,57.557647,helix,True,24,150,-23.2,0.0,0,0,11,True,ok,1
+3O39A,F115L,86,official_index,115,0.239824,57.557647,helix,True,24,150,-23.2,0.0,0,0,11,True,ok,1
 3O39A,H96L,67,official_index,96,0.312572,70.016047,helix,True,18,160,13.5,9.280283,1,-3,10,True,ok,1
 3O39A,L32P,3,official_index,32,0.086844,17.455707,other,True,19,116,-54.0,0.0,0,0,8,True,ok,1
-3O39A,Q100L,71,official_index,100,0.413837,93.11305,helix,True,20,139,22.9,13.42314,1,-2,9,True,ok,1
+3O39A,Q100L,71,official_index,100,0.413837,93.11325,helix,True,20,139,22.9,13.42314,1,-2,9,True,ok,1
 3O39A,Q49L,20,official_index,49,0.121211,27.27248,other,True,24,149,22.9,20.124268,2,-2,9,True,ok,1
 3S4MA,D122Y,33,official_index,122,0.388983,75.07371,other,True,14,102,82.5,50.408906,1,0,8,True,ok,1
 3S4MA,G130V,41,official_index,130,0.043158,4.488393,other,True,22,99,79.9,76.451705,0,0,4,True,ok,1
