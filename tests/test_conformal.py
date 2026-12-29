@@ -14,9 +14,9 @@ def test_finite_sample_quantile_formula():
     assert q == 90
 
 
-def test_quantile_falls_back_to_max_when_not_achievable():
+def test_quantile_is_infinite_when_not_achievable():
     q = split_conformal_quantile([1.0, 2.0], alpha=0.1)  # ceil(3*0.9)=3 > 2
-    assert q == 2.0
+    assert np.isinf(q)
 
 
 def test_normalized_conformal_coverage_on_synthetic():

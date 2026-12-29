@@ -2,7 +2,8 @@
 
 Implements exactly the registered protocol (DECISIONS.md):
 - D-012: truth loaded with flip_sign=True (negative = stabilizing)
-- D-013: primary analysis on the 88 homologue-free proteins; full-94 sensitivity
+- D-013: primary analysis on the 88 homologue-free proteins; legacy full-94
+  sensitivity key actually evaluates test plus excluded proteins
 - D-017: protein-level cal/test split (seed=42, cal_frac=0.30) inside the clean set
 - D-009: calibration (ESM orientation + normalized conformal quantile) on CAL only;
   strategies evaluated ONCE on TEST
@@ -81,15 +82,22 @@ def build_items(records, tm, esm):
     models = sorted({m for v in esm.values() for m in v})
     pids = [k[0] for k in keys]
     z_mat = []
+    if not models:
+        raise ValueError("no ESM models found")
     for m in models:
         vals = np.array([esm.get(k, {}).get(m, np.nan) for k in keys], dtype=float)
-        z = zscore_per_protein(np.nan_to_num(vals), pids)
+        if not np.all(np.isfinite(vals)):
+            missing = [keys[i] for i in np.flatnonzero(~np.isfinite(vals))[:5]]
+            raise ValueError(f"missing or non-finite ESM predictions for model {m!r}: {missing}")
+        z = zscore_per_protein(vals, pids)
         z_mat.append(z)
     z_mat = np.vstack(z_mat)
     esm_z_mean = z_mat.mean(axis=0)
     esm_z_std = z_mat.std(axis=0, ddof=1) if len(models) > 1 else np.zeros(len(keys))
     pred = np.array([tm.get(k, (np.nan, 0.0))[0] for k in keys], dtype=float)
     std = np.array([tm.get(k, (np.nan, 0.0))[1] for k in keys], dtype=float)
+    if not np.all(np.isfinite(pred)) or not np.all(np.isfinite(std)):
+        raise ValueError("missing or non-finite ThermoMPNN predictions")
     z_tm = zscore_per_protein(pred, pids)
     items = []
     for i, r in enumerate(records):
@@ -543,9 +551,10 @@ def run(truth_csv, tm_csv, esm_csv, audit_json, out_dir, fig_dir,
             continue
         sens_theta[str(t)] = evaluate(test_items, t, q=q, arm="tm")
 
-    # ---- sensitivity: full 94-protein set (contaminated proteins -> test side) ----
+    # ---- sensitivity: test plus excluded proteins (legacy full94 key) ----
     excluded_items = [by_key[r.key] for r in records if r.protein_id in excluded]
     sens_full = evaluate(test_items + excluded_items, theta, q=q, arm="tm")
+    sens_full["evaluation_scope"] = "test_plus_excluded_not_full_94"
 
     # ---- outputs ----
     results = {
@@ -581,10 +590,10 @@ def run(truth_csv, tm_csv, esm_csv, audit_json, out_dir, fig_dir,
 
     # per-item test predictions with ranks
     labels = labels_dict(test_items, theta)
-    rank_a = {r["mutation"]: i for i, r in enumerate(strategy_a(test_items), 1)}
-    rank_b = {r["mutation"]: i for i, r in enumerate(strategy_b(test_items), 1)}
+    rank_a = {(r["protein_id"], r["mutation"]): i for i, r in enumerate(strategy_a(test_items), 1)}
+    rank_b = {(r["protein_id"], r["mutation"]): i for i, r in enumerate(strategy_b(test_items), 1)}
     rc, _ = strategy_c(test_items, q, theta)
-    rank_c = {r["mutation"]: i for i, r in enumerate(rc, 1)}
+    rank_c = {(r["protein_id"], r["mutation"]): i for i, r in enumerate(rc, 1)}
     with (out_dir / "test_predictions.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["protein_id", "mutation", "ddg", "stabilizing", "pred_mean",
@@ -597,8 +606,8 @@ def run(truth_csv, tm_csv, esm_csv, audit_json, out_dir, fig_dir,
                         round(it["u"], 4), round(it["z_stab_esm"], 4),
                         round(it["esm_z_std"], 4),
                         round(it["pred_mean"] + q * (UQ_SCALE_BASE + it["u"]), 4),
-                        rank_a.get(it["mutation"], ""), rank_b.get(it["mutation"], ""),
-                        rank_c.get(it["mutation"], ""), it["mutation"] in rank_c])
+                        rank_a.get(k, ""), rank_b.get(k, ""),
+                        rank_c.get(k, ""), k in rank_c])
 
     # figures
     _fig_ddg_distribution(items_all, fig_dir / "fig1_ddg_distribution.png")

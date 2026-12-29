@@ -3,7 +3,7 @@
 Calibration uses residuals on CALIBRATION proteins only (hard rule D-009).
 Standard finite-sample correction: the quantile is the ceil((n+1)(1-alpha))-th
 smallest calibration score; when that order statistic exceeds n, the target
-coverage cannot be guaranteed and we fall back to the maximum score (logged).
+coverage cannot be guaranteed and the infinite quantile is returned (logged).
 """
 from __future__ import annotations
 
@@ -25,10 +25,10 @@ def split_conformal_quantile(scores, alpha: float) -> float:
     if k > n:
         log.warning(
             "conformal: order statistic %d exceeds n=%d — %.0f%% coverage not "
-            "guaranteed at this calibration size; falling back to max score",
+            "guaranteed at this calibration size; returning infinite quantile",
             k, n, 100 * (1 - alpha),
         )
-        return float(s[-1])
+        return float("inf")
     return float(s[k - 1])
 
 
