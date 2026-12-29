@@ -6,6 +6,8 @@
 
 ---
 
+> **Errata — بازبینی clone فعلی:** برخی فایل‌های ذکرشده در جدول بالا از جمله `results/test_predictions.csv`، `results/esm_predictions.csv` و `results/v2_enzyme_context.csv` در HEAD وجود ندارند؛ همچنین `src/thermorank/evaluation/benchmark.py` و خروجی‌های V2 benchmark در تاریخچهٔ Git یافت نشدند. ادعای «commit شده» در بندهای تاریخی باید با این errata خوانده شود.
+
 ## 1. روش ممیزی و شواهد جمع‌آوری‌شده
 
 | اقدام | جزئیات |
@@ -61,7 +63,7 @@
 8. Bootstrap خوشه‌ای پروتئین‌محور BCa با بازرتبه‌بندی درون replicate (test_bootstrap.py؛ از جمله تست "resamples proteins not mutations").
 9. آزمون زوجی Wilcoxon پروتئین‌محور + BH-FDR (D-019؛ در metrics_primary.json).
 10. تست یک‌سره مصنوعی با تله‌های adversarial (test_analysis_e2e.py — ۳۶ پروتئین مصنوعی با تله‌های «ناپایدار اما مطلوب‌نما با عدم‌قطعیت بالا»: A باید تله را بردارد، B تنزل دهد، C انصراف کند — همه assertها سبز).
-11. حساسیت θ و مجموعه ۹۴تایی (metrics_primary.json: sensitivity_theta + sensitivity_full94).
+11. حساسیت θ و حساسیت legacy روی test به‌همراه پروتئین‌های حذف‌شده (metrics_primary.json: sensitivity_theta + sensitivity_full94؛ کلید legacy، نه مجموعه کامل ۹۴).
 12. راستی‌آزمایی byte-level فایل‌های عددی commit شده با git blob SHA (D-021: metrics_table.csv، topk_selections.csv، metrics_primary.json، fig_patk_ab.svg).
 
 ### 3.2 پیاده‌سازی‌شده اما راستی‌آزمایی‌نشده (Implemented but unverified) ⚠️
