@@ -87,8 +87,14 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         fail.append((S669_CSV, str(exc)[:80]))
 
-    # 4. structures for every S669 protein
     s669 = REPO / "data" / "raw" / "s669_clean_dir.csv"
+    if not s669.exists():
+        print("S669 CSV unavailable; skipping structure download")
+        for name, why in fail:
+            print(f"  FAIL {name}: {why}")
+        return 1
+
+    # 4. structures for every S669 protein
     pdb_dir = REPO / "data" / "structures"
     codes = sorted({row["PDB"][:4] for row in csv.DictReader(open(s669))})
     n_pdb = 0

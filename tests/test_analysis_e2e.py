@@ -130,6 +130,11 @@ def test_synthetic_end_to_end(tmp_path):
 
     # 8. traps: conformal claim rate must be LOW (C abstains on planted traps)
     rows = list(csv.DictReader(open(out_dir / "test_predictions.csv")))
+    expected_a = sorted(rows, key=lambda r: (float(r["pred_mean"]), r["protein_id"], r["mutation"]))
+    expected_rank_a = {(r["protein_id"], r["mutation"]): i for i, r in enumerate(expected_a, 1)}
+    for r in rows:
+        key = (r["protein_id"], r["mutation"])
+        assert int(r["rank_A"]) == expected_rank_a[key]
     traps = [r for r in rows if (r["protein_id"], r["mutation"]) in trap_keys]
     assert traps, "no traps landed in the test split"
     claimed = sum(1 for r in traps if r["claimed_C"] == "True")
@@ -146,3 +151,4 @@ def test_synthetic_end_to_end(tmp_path):
     # 11. sensitivity analyses present
     assert "-0.3" in res["sensitivity_theta"] and "-1.0" in res["sensitivity_theta"]
     assert res["sensitivity_full94"]["n_proteins"] == cfg["n_test_proteins"] + 2
+    assert res["sensitivity_full94"]["evaluation_scope"] == "test_plus_excluded_not_full_94"
